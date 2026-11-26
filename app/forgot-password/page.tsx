@@ -11,7 +11,8 @@ export default function ForgotPasswordPage() {
     e.preventDefault();setBusy(true);setNotice("");
     try{
       const supabase=createClient();
-      const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}/reset-password`});
+      const redirectTo=`${window.location.origin}/auth/callback?next=/reset-password`;
+      const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
       if(error)throw error;
       setNotice("If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.");
     }catch(error){setNotice(error instanceof Error?error.message:"Unable to send the reset email right now.");}
