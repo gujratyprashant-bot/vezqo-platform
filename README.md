@@ -17,6 +17,12 @@ This project uses the OpenNext Cloudflare adapter.
 - Deploy: `npx opennextjs-cloudflare deploy`
 - Local Workers preview: `npm run preview`
 
+## Revenue model
+
+The complete VEZQO revenue strategy, product requirements, implementation dependencies, rollout order and launch safeguards are documented in [docs/revenue-model.md](docs/revenue-model.md).
+
+The document distinguishes planned revenue streams from functionality that is already implemented. Do not treat planned streams as live products until their backend, billing, disclosures and operational controls are complete.
+
 ## Planned integrations
 
 - A new Supabase project for authentication and database
