@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createClient as createUserClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 
@@ -12,6 +13,7 @@ const cashfreeBase = () =>
 export async function POST(request: Request) {
   let userClient: Awaited<ReturnType<typeof createUserClient>> | undefined;
   let internalOrderId: string | undefined;
+  let adminClient: ReturnType<typeof createAdminClient> | undefined;
 
   try {
     userClient = await createUserClient();
@@ -76,7 +78,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Production checkout requires a public HTTPS application URL." }, { status: 503 });
     }
 
-    const { error: insertError } = await userClient.from("orders").insert({
+    adminClient = createAdminClient();
+    const { error: insertError } = await adminClient.from("orders").insert({
       id: internalOrderId,
       test_id: test.id,
       creator_id: user.id,
@@ -120,7 +123,7 @@ export async function POST(request: Request) {
         }),
       });
     } catch {
-      await userClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
+      await adminClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
       return NextResponse.json({ error: "Cashfree could not be reached. Please retry." }, { status: 502 });
     }
 
@@ -154,8 +157,8 @@ export async function POST(request: Request) {
       environment: process.env.CASHFREE_ENV === "production" ? "production" : "sandbox",
     });
   } catch {
-    if (userClient && internalOrderId) {
-      await userClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
+    if (adminClient && internalOrderId) {
+      await adminClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
     }
     return NextResponse.json({ error: "Unable to initialize checkout." }, { status: 500 });
   }
