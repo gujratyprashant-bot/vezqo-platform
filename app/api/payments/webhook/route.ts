@@ -143,8 +143,21 @@ export async function POST(request: Request) {
         verified_via: "cashfree_webhook",
       }, { onConflict: "cashfree_payment_id" });
       if (failedPaymentError) throw failedPaymentError;
+
+      // Do not let a late failure event downgrade an order already confirmed as paid.
+      const nextOrderStatus = paymentStatus === "USER_DROPPED" ? "cancelled" : "failed";
+      const { error: orderUpdateError } = await admin.from("orders")
+        .update({ status: nextOrderStatus })
+        .eq("id", order.id)
+        .eq("status", "created");
+      if (orderUpdateError) throw orderUpdateError;
     } else {
-      // Pending/unknown states are acknowledged but not treated as paid.
+      // Acknowledge non-final states without treating them as successful payments.
+      const { error: pendingEventError } = await admin.from("webhook_events")
+        .update({ status: "processed", processed_at: new Date().toISOString(), error: null })
+        .eq("provider", "cashfree")
+        .eq("event_id", eventId);
+      if (pendingEventError) throw pendingEventError;
       return NextResponse.json({ received: true, pending: true });
     }
 
