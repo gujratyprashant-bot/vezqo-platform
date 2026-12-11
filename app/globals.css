@@ -127,12 +127,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8a
 .vz-vote-buttons button.is-selected{box-shadow:0 0 0 2px #ff8b58,0 0 30px #ff512b45;transform:translateY(-2px)}
 .vz-vote-buttons button span{font-size:17px}
 .vz-vote-status{min-height:31px;display:flex;align-items:center;color:#a48d82;font-size:7px;letter-spacing:.1em;font-weight:800}
-.vz-how-heading,.vz-discover-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:48px 0 55px}
+.vz-how-heading,.vz-discover-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin:48px 0 55px}
 .vz-how-heading h2,.vz-discover-heading h2{font-size:clamp(43px,5.6vw,72px)}
 .vz-how-heading>p,.vz-discover-heading>p{max-width:300px;color:#a79d98;font-size:13px;line-height:1.75;margin:0 5% 6px 0}
 .vz-how-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%}
 .vz-step-list{display:flex;flex-direction:column}
-.vz-step-list button{display:grid;grid-template-columns:46px 1fr 22px;gap:17px;align-items:start;text-align:left;padding:24px 17px;border:0;border-top:1px solid #ffffff24;background:transparent;color:inherit;cursor:pointer;transition:background .4s,transform .4s var(--ease),padding .4s}
+.vz-step-list button{display:grid;grid-template-columns:46px 1fr 22px;gap:17px;align-items:flex-start;text-align:left;padding:24px 17px;border:0;border-top:1px solid #ffffff24;background:transparent;color:inherit;cursor:pointer;transition:background .4s,transform .4s var(--ease),padding .4s}
 .vz-step-list button:last-child{border-bottom:1px solid #ffffff24}
 .vz-step-list button:hover,.vz-step-list button.active{background:linear-gradient(90deg,#34120e88,transparent);padding-left:25px}
 .vz-step-no{font:700 13px "Space Grotesk",sans-serif;color:#ff7649}
@@ -410,7 +410,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8a
 @keyframes workspace-orbit{to{transform:rotateX(68deg) rotateZ(342deg)}}
 @keyframes workspace-core{0%,100%{transform:rotateX(8deg) rotateY(-12deg) translateY(0)}50%{transform:rotateX(8deg) rotateY(12deg) translateY(-9px)}}
 .vz-workspace-content{width:89.6%;margin:0 auto;padding:75px 0 100px}
-.vz-workspace-section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:32px}
+.vz-workspace-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:32px}
 .vz-section-index{font-size:8px;font-weight:900;letter-spacing:.17em;color:#ff8050}
 .vz-workspace-section-head h2{font:700 clamp(36px,5vw,62px)/.95 "Space Grotesk";letter-spacing:-.065em;margin:14px 0 0}
 .vz-workspace-section-head h2 em{font-style:normal;color:#ff7040}
@@ -471,7 +471,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8a
 .vz-workspace-votes>i{height:22px;width:1px;background:#ffffff28}
 .vz-workspace-packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vz-workspace-packages .vz-checkout-option{min-width:0;border:1px solid #ffffff20;background:#0a0909;padding:12px;display:grid;gap:10px}
-.vz-checkout-option>div{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.vz-checkout-option>div{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .vz-checkout-option strong{font-size:8px;line-height:1.5;color:#e9ddd6;text-transform:uppercase;letter-spacing:.06em}
 .vz-checkout-option>div>span{white-space:nowrap;color:#ff9a65;font:600 12px "Space Grotesk"}
 .vz-checkout-option button{width:100%;border:1px solid #ff704070;background:#ff542a0d;color:#ff9869;padding:11px 8px;font-size:7px;font-weight:900;letter-spacing:.08em;cursor:pointer;transition:.3s}
