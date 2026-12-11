@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createClient as createUserClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 
@@ -12,6 +13,7 @@ const cashfreeBase = () =>
 export async function POST(request: Request) {
   let userClient: Awaited<ReturnType<typeof createUserClient>> | undefined;
   let internalOrderId: string | undefined;
+  let adminClient: ReturnType<typeof createAdminClient> | undefined;
 
   try {
     userClient = await createUserClient();
@@ -76,7 +78,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Production checkout requires a public HTTPS application URL." }, { status: 503 });
     }
 
-    const { error: insertError } = await userClient.from("orders").insert({
+    adminClient = createAdminClient();
+    const { error: insertError } = await adminClient.from("orders").insert({
       id: internalOrderId,
       test_id: test.id,
       creator_id: user.id,
@@ -88,6 +91,11 @@ export async function POST(request: Request) {
       status: "created",
     });
     if (insertError) {
+      console.error("VEZQO order insert failed", {
+        code: insertError.code,
+        message: insertError.message,
+        hint: insertError.hint,
+      });
       throw new Error("Could not create the local order.");
     }
 
@@ -119,14 +127,17 @@ export async function POST(request: Request) {
           order_note: `VEZQO ${pack.name} package for test ${test.id}`,
         }),
       });
-    } catch {
-      await userClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
+    } catch (error) {
+      const { error: updateError } = await adminClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
+      if (updateError) console.error("VEZQO failed-order status update failed", updateError.message);
+      console.error("Cashfree network request failed", error instanceof Error ? error.message : "Unknown network error");
       return NextResponse.json({ error: "Cashfree could not be reached. Please retry." }, { status: 502 });
     }
 
     const payload = await response.json().catch(() => null);
     if (!response.ok || !payload?.payment_session_id) {
-      await userClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
+      const { error: updateError } = await adminClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
+      if (updateError) console.error("VEZQO failed-order status update failed", updateError.message);
       const providerMessage = typeof payload?.message === "string" ? payload.message.slice(0, 180) : "";
       const providerCode = typeof payload?.code === "string" ? payload.code.slice(0, 80) :
         typeof payload?.error_code === "string" ? payload.error_code.slice(0, 80) : "";
@@ -153,10 +164,12 @@ export async function POST(request: Request) {
       paymentSessionId: payload.payment_session_id,
       environment: process.env.CASHFREE_ENV === "production" ? "production" : "sandbox",
     });
-  } catch {
-    if (userClient && internalOrderId) {
-      await userClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
+  } catch (error) {
+    if (adminClient && internalOrderId) {
+      const { error: updateError } = await adminClient.from("orders").update({ status: "failed" }).eq("id", internalOrderId);
+      if (updateError) console.error("VEZQO failed-order status update failed", updateError.message);
     }
-    return NextResponse.json({ error: "Unable to initialize checkout." }, { status: 500 });
+    console.error("VEZQO create-order handler failed", error instanceof Error ? error.message : "Unknown error");
+    return NextResponse.json({ error: "Unable to initialize checkout. Please retry or contact support if it continues." }, { status: 500 });
   }
 }

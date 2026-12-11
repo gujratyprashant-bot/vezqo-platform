@@ -34,6 +34,10 @@ function PaymentReturnContent() {
           setStatus("Payment confirmed. Your test is being prepared.");
           return;
         }
+        if (result.order.status === "failed" || result.order.status === "cancelled") {
+          setStatus("Payment was not completed. You can return to your workspace and try again.");
+          return;
+        }
         attempts += 1;
         if (attempts < 12) {
           setStatus("Waiting for secure payment confirmation…");

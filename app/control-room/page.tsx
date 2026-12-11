@@ -31,6 +31,15 @@ export default async function ControlRoomPage() {
     { data: recentTests },
     { count: partnershipInquiries },
     { data: recentInquiries },
+    { count: subscriptions },
+    { count: featuredPlacements },
+    { count: businessCampaigns },
+    { count: affiliateConversions },
+    { count: advertiserCampaigns },
+    { count: apiKeys },
+    { count: apiUsageEvents },
+    { data: recentCampaigns },
+    { data: recentAdCampaigns },
   ] = await Promise.all([
     db.from("profiles").select("id", { count: "exact", head: true }),
     db.from("tests").select("id", { count: "exact", head: true }),
@@ -43,11 +52,23 @@ export default async function ControlRoomPage() {
     db.from("tests").select("id,title,status,created_at,creator_id,categories(name)").order("created_at", { ascending: false }).limit(8),
     db.from("partnership_inquiries").select("id", { count: "exact", head: true }),
     db.from("partnership_inquiries").select("id,contact_name,email,company,inquiry_type,status,created_at").order("created_at", { ascending: false }).limit(8),
+    db.from("creator_subscriptions").select("id", { count: "exact", head: true }),
+    db.from("featured_placements").select("id", { count: "exact", head: true }),
+    db.from("business_campaigns").select("id", { count: "exact", head: true }),
+    db.from("affiliate_conversions").select("id", { count: "exact", head: true }),
+    db.from("advertiser_campaigns").select("id", { count: "exact", head: true }),
+    db.from("vezqo_api_keys").select("id", { count: "exact", head: true }),
+    db.from("api_usage_events").select("id", { count: "exact", head: true }),
+    db.from("business_campaigns").select("id,company_name,campaign_type,status,budget_currency,budget_minor,created_at").order("created_at", { ascending: false }).limit(6),
+    db.from("advertiser_campaigns").select("id,business_name,campaign_name,ad_format,status,budget_minor,currency,created_at").order("created_at", { ascending: false }).limit(6),
   ]);
 
   const stats = [
     ["MEMBERS", users ?? 0], ["ALL TESTS", tests ?? 0], ["LIVE TESTS", activeTests ?? 0],
     ["ORDERS", orders ?? 0], ["PAYMENT RECORDS", payments ?? 0], ["AFFILIATE CLICKS", affiliateClicks ?? 0], ["PARTNERSHIP LEADS", partnershipInquiries ?? 0],
+    ["CREATOR SUBSCRIPTIONS", subscriptions ?? 0], ["FEATURED PLACEMENTS", featuredPlacements ?? 0],
+    ["BUSINESS CAMPAIGNS", businessCampaigns ?? 0], ["AFFILIATE CONVERSIONS", affiliateConversions ?? 0],
+    ["AD CAMPAIGNS", advertiserCampaigns ?? 0], ["API KEYS", apiKeys ?? 0], ["API USAGE EVENTS", apiUsageEvents ?? 0],
   ];
 
   return (
@@ -64,7 +85,11 @@ export default async function ControlRoomPage() {
           <section className="vz-control-panel vz-control-wide"><div className="vz-control-panel-head"><span>04 / RECENT LISTINGS</span><b>{(recentTests??[]).length} SHOWN</b></div><h2>WHAT'S BEING BUILT.</h2>{(recentTests??[]).length===0?<p className="vz-control-empty">No listings created yet.</p>:(recentTests??[]).map((test:any)=><div className="vz-control-row" key={test.id}><span>{test.title}<small>{Array.isArray(test.categories)?test.categories[0]?.name:test.categories?.name} · {new Date(test.created_at).toLocaleDateString("en-IN")}</small></span><b>{String(test.status).toUpperCase()}</b></div>)}</section>
         </div>
         <section className="vz-control-panel vz-control-wide" style={{marginTop:14}}><div className="vz-control-panel-head"><span>05 / COMMERCIAL PIPELINE</span><b>{(recentInquiries??[]).length} RECENT ENQUIRIES</b></div><h2>PARTNERSHIP LEADS.</h2>{(recentInquiries??[]).length===0?<p className="vz-control-empty">No partnership enquiries yet.</p>:(recentInquiries??[]).map((lead:any)=><div className="vz-control-row" key={lead.id}><span>{lead.company} · {lead.contact_name}<small>{lead.email} · {String(lead.inquiry_type).replace(/_/g," ").toUpperCase()} · {new Date(lead.created_at).toLocaleDateString("en-IN")}</small></span><b>{String(lead.status).toUpperCase()}</b></div>)}</section>
-        <p className="vz-control-note">Private operational view. Payment counts are records, not verified settlement totals. Affiliate click counts are traffic events, not confirmed commissions. Check provider dashboards for settled funds and approved commissions.</p>
+        <div className="vz-control-grid" style={{marginTop:14}}>
+          <section className="vz-control-panel"><div className="vz-control-panel-head"><span>06 / BUSINESS PIPELINE</span><b>{(recentCampaigns??[]).length} SHOWN</b></div><h2>RESEARCH & ENTERPRISE.</h2>{(recentCampaigns??[]).length===0?<p className="vz-control-empty">No business campaigns recorded.</p>:(recentCampaigns??[]).map((campaign:any)=><div className="vz-control-row" key={campaign.id}><span>{campaign.company_name}<small>{String(campaign.campaign_type).replace(/_/g," ").toUpperCase()} · {campaign.budget_currency} {campaign.budget_minor===null?"—":(Number(campaign.budget_minor)/100).toLocaleString("en-IN")}</small></span><b>{String(campaign.status).toUpperCase()}</b></div>)}</section>
+          <section className="vz-control-panel"><div className="vz-control-panel-head"><span>07 / AD INVENTORY</span><b>{(recentAdCampaigns??[]).length} SHOWN</b></div><h2>SPONSORED CAMPAIGNS.</h2>{(recentAdCampaigns??[]).length===0?<p className="vz-control-empty">No advertiser campaigns recorded.</p>:(recentAdCampaigns??[]).map((campaign:any)=><div className="vz-control-row" key={campaign.id}><span>{campaign.campaign_name}<small>{campaign.business_name} · {String(campaign.ad_format).toUpperCase()} · {campaign.currency} {(Number(campaign.budget_minor)/100).toLocaleString("en-IN")}</small></span><b>{String(campaign.status).toUpperCase()}</b></div>)}</section>
+        </div>
+        <p className="vz-control-note">Private operational view. Payment counts are records, not verified settlement totals. Affiliate click counts are traffic events, not confirmed commissions. Subscription, placement, campaign and API counts are records, not proof of collected revenue. Check provider dashboards for settled funds and approved commissions.</p>
       </section>
       <footer className="vz-footer"><div className="vz-footer-brand"><Logo/><p>Private owner tools.</p></div><nav><a href="/">PUBLIC SITE</a><a href="/account">MEMBER WORKSPACE</a></nav><div className="vz-footer-bottom"><span>© {new Date().getFullYear()} VEZQO</span><span>OWNER ACCESS ONLY</span></div></footer>
     </main>

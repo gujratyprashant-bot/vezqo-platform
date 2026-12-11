@@ -127,12 +127,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8a
 .vz-vote-buttons button.is-selected{box-shadow:0 0 0 2px #ff8b58,0 0 30px #ff512b45;transform:translateY(-2px)}
 .vz-vote-buttons button span{font-size:17px}
 .vz-vote-status{min-height:31px;display:flex;align-items:center;color:#a48d82;font-size:7px;letter-spacing:.1em;font-weight:800}
-.vz-how-heading,.vz-discover-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:48px 0 55px}
+.vz-how-heading,.vz-discover-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin:48px 0 55px}
 .vz-how-heading h2,.vz-discover-heading h2{font-size:clamp(43px,5.6vw,72px)}
 .vz-how-heading>p,.vz-discover-heading>p{max-width:300px;color:#a79d98;font-size:13px;line-height:1.75;margin:0 5% 6px 0}
 .vz-how-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%}
 .vz-step-list{display:flex;flex-direction:column}
-.vz-step-list button{display:grid;grid-template-columns:46px 1fr 22px;gap:17px;align-items:start;text-align:left;padding:24px 17px;border:0;border-top:1px solid #ffffff24;background:transparent;color:inherit;cursor:pointer;transition:background .4s,transform .4s var(--ease),padding .4s}
+.vz-step-list button{display:grid;grid-template-columns:46px 1fr 22px;gap:17px;align-items:flex-start;text-align:left;padding:24px 17px;border:0;border-top:1px solid #ffffff24;background:transparent;color:inherit;cursor:pointer;transition:background .4s,transform .4s var(--ease),padding .4s}
 .vz-step-list button:last-child{border-bottom:1px solid #ffffff24}
 .vz-step-list button:hover,.vz-step-list button.active{background:linear-gradient(90deg,#34120e88,transparent);padding-left:25px}
 .vz-step-no{font:700 13px "Space Grotesk",sans-serif;color:#ff7649}
@@ -410,7 +410,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8a
 @keyframes workspace-orbit{to{transform:rotateX(68deg) rotateZ(342deg)}}
 @keyframes workspace-core{0%,100%{transform:rotateX(8deg) rotateY(-12deg) translateY(0)}50%{transform:rotateX(8deg) rotateY(12deg) translateY(-9px)}}
 .vz-workspace-content{width:89.6%;margin:0 auto;padding:75px 0 100px}
-.vz-workspace-section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:32px}
+.vz-workspace-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:32px}
 .vz-section-index{font-size:8px;font-weight:900;letter-spacing:.17em;color:#ff8050}
 .vz-workspace-section-head h2{font:700 clamp(36px,5vw,62px)/.95 "Space Grotesk";letter-spacing:-.065em;margin:14px 0 0}
 .vz-workspace-section-head h2 em{font-style:normal;color:#ff7040}
@@ -471,7 +471,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8a
 .vz-workspace-votes>i{height:22px;width:1px;background:#ffffff28}
 .vz-workspace-packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vz-workspace-packages .vz-checkout-option{min-width:0;border:1px solid #ffffff20;background:#0a0909;padding:12px;display:grid;gap:10px}
-.vz-checkout-option>div{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.vz-checkout-option>div{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .vz-checkout-option strong{font-size:8px;line-height:1.5;color:#e9ddd6;text-transform:uppercase;letter-spacing:.06em}
 .vz-checkout-option>div>span{white-space:nowrap;color:#ff9a65;font:600 12px "Space Grotesk"}
 .vz-checkout-option button{width:100%;border:1px solid #ff704070;background:#ff542a0d;color:#ff9869;padding:11px 8px;font-size:7px;font-weight:900;letter-spacing:.08em;cursor:pointer;transition:.3s}
@@ -949,3 +949,42 @@ a,button{-webkit-tap-highlight-color:transparent}
 .vz-public-live-counts b{font:700 17px "Space Grotesk",sans-serif;color:#fff;margin-right:5px}
 .vz-public-live-counts i{height:18px;width:1px;background:#ffffff2b}
 @media(max-width:560px){.vz-public-participate{padding:16px}.vz-public-vote-buttons{grid-template-columns:1fr}.vz-public-vote-foot{align-items:flex-start;flex-direction:column;gap:5px}}
+
+
+/* VEZQO public pricing */
+.vz-pricing-page{min-height:100vh}
+.vz-pricing-hero{position:relative;overflow:hidden;padding:clamp(64px,9vw,118px) 7vw 70px;background:radial-gradient(ellipse at 82% 42%,rgba(255,91,52,.19),transparent 38%),linear-gradient(120deg,#100c0e,#0b090b)}
+.vz-pricing-hero:after{content:"";position:absolute;right:9%;top:16%;width:clamp(180px,24vw,330px);aspect-ratio:1;border:1px solid #ff885333;border-radius:50%;box-shadow:0 0 0 28px #ff88530a,0 0 0 65px #ff885307;pointer-events:none}
+.vz-pricing-hero .vz-kicker,.vz-pricing-hero h1,.vz-pricing-hero>p,.vz-pricing-proof{position:relative;z-index:1}
+.vz-pricing-hero h1{margin:42px 0 22px;font:800 clamp(64px,10vw,126px)/.84 "Space Grotesk",sans-serif;letter-spacing:-.09em}
+.vz-pricing-hero h1 em{font-style:normal;color:#ff7549}
+.vz-pricing-hero>p{max-width:540px;color:#b9aaa4;font-size:14px;line-height:1.8}
+.vz-pricing-proof{display:flex;flex-wrap:wrap;gap:12px 25px;margin-top:36px;color:#ff9a73;font-size:8px;font-weight:800;letter-spacing:.13em}
+.vz-pricing-content{width:89.6%;margin:auto;padding:78px 0 88px}
+.vz-pricing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:42px}
+.vz-pricing-card{min-width:0;display:flex;flex-direction:column;padding:22px 19px 20px;border:1px solid #ffffff1d;background:linear-gradient(145deg,#211719,#100e11 72%);box-shadow:0 22px 60px #0005;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.vz-pricing-card:hover{transform:translateY(-7px);border-color:#ff87566b;box-shadow:0 30px 75px #0008,0 0 28px #ff542b12}
+.vz-pricing-card-top{display:flex;justify-content:space-between;gap:8px;color:#ff9871;font-size:7px;font-weight:900;letter-spacing:.12em}
+.vz-pricing-card-top span:last-child{color:#8f807b;text-align:right}
+.vz-pricing-card h2{margin:26px 0 8px;font:650 29px "Space Grotesk",sans-serif;letter-spacing:-.05em}
+.vz-pricing-description{min-height:56px;margin:0;color:#a99b97;font-size:11px;line-height:1.65}
+.vz-pricing-volume{display:flex;align-items:baseline;gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid #ffffff18}
+.vz-pricing-volume strong{font:700 clamp(28px,3vw,40px) "Space Grotesk",sans-serif;color:#fff}
+.vz-pricing-volume span{font-size:7px;letter-spacing:.13em;color:#ff9871}
+.vz-pricing-price{margin-top:20px;font:700 clamp(25px,2.6vw,35px) "Space Grotesk",sans-serif;color:#ff9a6f;white-space:nowrap}
+.vz-pricing-once{margin:4px 0 22px;color:#938580;font-size:7px;font-weight:800;letter-spacing:.13em}
+.vz-pricing-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:14px 13px;border:1px solid #ff704070;color:#ff9a72;font-size:8px;font-weight:900;letter-spacing:.12em;transition:background .3s,color .3s,border-color .3s}
+.vz-pricing-cta span{font-size:15px}
+.vz-pricing-cta:hover{background:linear-gradient(100deg,#ff3b20,#ff842e);color:#1a0804;border-color:transparent}
+.vz-pricing-note{margin:24px 0 0;color:#938783;font-size:9px;line-height:1.7}
+.vz-pricing-empty{margin-top:35px;padding:35px;border:1px solid #ffffff20;background:#151012}
+.vz-pricing-empty h2{margin:0 0 10px;font:600 24px "Space Grotesk",sans-serif}
+.vz-pricing-empty p{color:#a99b97;font-size:12px}
+.vz-pricing-empty a{display:inline-block;margin-top:12px;color:#ff9871;font-size:8px;font-weight:900;letter-spacing:.12em}
+.vz-pricing-bottom{position:relative;overflow:hidden;padding:70px 7vw 78px;border-top:1px solid #ffffff18;background:radial-gradient(ellipse at 80% 45%,#8b1d122c,transparent 45%),#100c0e}
+.vz-pricing-bottom>span{color:#ff9871;font-size:8px;font-weight:900;letter-spacing:.15em}
+.vz-pricing-bottom h2{margin:28px 0;font:800 clamp(48px,7vw,84px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.075em}
+.vz-pricing-bottom h2 em{font-style:normal;color:#ff7549}
+@media(max-width:1100px){.vz-pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.vz-pricing-hero{padding:58px 6vw 50px}.vz-pricing-hero h1{font-size:clamp(58px,14vw,90px)}.vz-pricing-content{width:89%;padding:58px 0}.vz-pricing-grid{gap:11px}.vz-pricing-card{padding:19px 15px}.vz-pricing-card h2{font-size:25px}.vz-pricing-description{min-height:70px}}
+@media(max-width:520px){.vz-pricing-grid{grid-template-columns:1fr}.vz-pricing-card{padding:22px}.vz-pricing-description{min-height:0}.vz-pricing-price{font-size:32px}.vz-pricing-bottom{padding:54px 6vw}}
