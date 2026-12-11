@@ -1,5 +1,3 @@
-"use server";
-
 import Link from "next/link";
 import Logo from "@/app/components/logo";
 import { createClient } from "@/lib/supabase/server";
