@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 type CashfreeResult = {
   error?: { message?: string };
@@ -54,6 +55,9 @@ function loadCashfree(): Promise<void> {
 
 export default function CheckoutButton({ testId, packageCode, packageName, pricePaise }: Props) {
   const [busy, setBusy] = useState(false);
+  const [portalReady, setPortalReady] = useState(false);
+
+  useEffect(() => { setPortalReady(true); }, []);
   const [message, setMessage] = useState("");
   const [session, setSession] = useState<CheckoutSession | null>(null);
   const [frameError, setFrameError] = useState("");
@@ -156,7 +160,7 @@ export default function CheckoutButton({ testId, packageCode, packageName, price
         {message && <p role="alert">{message}</p>}
       </div>
 
-      {session && (
+      {session && portalReady && createPortal((
         <div className="vz-pay-overlay" role="dialog" aria-modal="true" aria-label="VEZQO secure checkout">
           <button className="vz-pay-backdrop" type="button" aria-label="Close checkout" onClick={closeCheckout} />
           <section className="vz-pay-window">
@@ -204,7 +208,7 @@ export default function CheckoutButton({ testId, packageCode, packageName, price
             </div>
           </section>
         </div>
-      )}
+      ), document.body)}
     </>
   );
 }
