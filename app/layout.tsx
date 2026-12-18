@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "VEZQO — Don't build on a guess",
   description: "Test your business idea with real people. Collect honest WANT IT or KILL IT votes and get a clearer signal before you build.",
   applicationName: "VEZQO",
+  verification: {
+    google: "cNmCa3YVVA0pv500kMRG9q81SEIxF090yF84qMQH57U",
+  },
   alternates: {
     canonical: "/",
   },
